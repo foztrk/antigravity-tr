@@ -1,6 +1,6 @@
 const path = require('node:path');
 const vm = require('node:vm');
-const { rewriteArchive } = require('./desktop_archive');
+const { rewriteArchive, resolveDesktopArchive, resignDarwinBundle } = require('./desktop_archive');
 
 const brokenGuard = 'if (dictionary[trimmed]) {';
 const fixedGuard = 'if (Object.prototype.hasOwnProperty.call(dictionary, trimmed) && dictionary[trimmed] !== trimmed) {';
@@ -19,12 +19,12 @@ function repairTranslator(source) {
 
 async function repairDesktopApp(paths) {
   const asar = await import('@electron/asar');
-  const archive = path.join(paths.desktop.appPath, 'resources', 'app.asar');
+  const archive = resolveDesktopArchive(paths);
   asar.uncacheAll();
   const original = asar.extractFile(archive, 'dist/preload.js').toString('utf8');
   const fixed = repairTranslator(original);
   if (original === fixed) return { success: true, changedFiles: [], message: 'Düzeltme zaten uygulanmış.' };
-  return rewriteArchive(archive, new Map([['dist/preload.js', Buffer.from(fixed)]]));
+  return resignDarwinBundle(paths, await rewriteArchive(archive, new Map([['dist/preload.js', Buffer.from(fixed)]])));
 }
 
 module.exports = { repairTranslator, repairDesktopApp };

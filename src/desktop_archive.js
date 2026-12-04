@@ -87,4 +87,25 @@ async function restoreArchive(archivePath, backupPath) {
   } finally { fs.rmSync(temp, { recursive: true, force: true }); }
 }
 
-module.exports = { rewriteArchive, restoreArchive };
+function resolveDesktopArchive(paths) {
+  return paths.desktop.archivePath || path.join(paths.desktop.appPath, 'resources', 'app.asar');
+}
+
+function resignDarwinBundle(paths, result) {
+  if (process.platform !== 'darwin') return result;
+  const bundlePath = paths?.desktop?.appPath;
+  if (!bundlePath || !bundlePath.endsWith('.app') || !fs.existsSync(bundlePath)) return result;
+  try {
+    const { execFileSync } = require('node:child_process');
+    execFileSync('codesign', ['--force', '--deep', '--sign', '-', bundlePath], { stdio: 'pipe' });
+    return { ...result, codesigned: true };
+  } catch (error) {
+    return {
+      ...result,
+      codesigned: false,
+      codesignWarning: `macOS imzası yenilenemedi (${error.message}). Uygulama açılmazsa şu komutu çalıştırın: codesign --force --deep --sign - "${bundlePath}"`
+    };
+  }
+}
+
+module.exports = { rewriteArchive, restoreArchive, resolveDesktopArchive, resignDarwinBundle };
