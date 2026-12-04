@@ -14,7 +14,7 @@ Kullanım: node bin/antigravity-tr.js <komut>
   install              IDE + Desktop + dil kuralları (mevcut kapsamlı kurucu)
   restore              IDE + Desktop yamalarını geri al
   help                 Yardım
-Kurulumdan önce uygulamaları kapatın. Gereksinim: Windows, Node.js >=22.12.`);
+Kurulumdan önce uygulamaları kapatın. Gereksinim: Windows veya macOS, Node.js >=22.12.`);
     return;
   }
   if (command === 'audit-plugins') {
