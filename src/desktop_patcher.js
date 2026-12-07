@@ -5,7 +5,7 @@ const vm = require('node:vm');
 const { translateDynamic } = require('./desktop_dynamic');
 const { loadSharedTranslations } = require('./translation_dictionary');
 const { translateUiProperties } = require('./scanner');
-const { rewriteArchive, restoreArchive } = require('./desktop_archive');
+const { rewriteArchive, restoreArchive, resolveDesktopArchive, resignDarwinBundle } = require('./desktop_archive');
 
 function loadDesktopTranslations() {
   const dictionary = require('../scripts/desktop_full_dictionary.json');
@@ -483,7 +483,7 @@ function rebuildLocalizedMenu(menu) {
 async function patchDesktopApp(paths) {
   try {
     const asar = await import('@electron/asar');
-    const archive = path.join(paths.desktop.appPath, 'resources', 'app.asar');
+    const archive = resolveDesktopArchive(paths);
     asar.uncacheAll();
     const version = JSON.parse(asar.extractFile(archive, 'package.json').toString()).version;
     if (!['2.17.0', '2.18.1', '2.19.1', '2.21.1', '2.22.0', '2.23.0', '2.23.1', '2.24.0', '2.25.0', '2.26.0', '2.27.0', '2.28.0', '2.28.1', '2.28.2', '2.29.0', '2.30.0', '2.31.0', '2.31.2', '2.32.1', '2.32.2', '2.33.0', '2.34.0', '2.35.1', '2.35.2', '2.36.0', '2.37.0', '2.38.0'].includes(version)) throw new Error(`Desktop ${version} henüz doğrulanmadı; desteklenen sürümler: 2.17.0, 2.18.1, 2.19.1, 2.21.1, 2.22.0, 2.23.0, 2.23.1, 2.24.0, 2.25.0, 2.26.0, 2.27.0, 2.28.0, 2.28.1, 2.28.2, 2.29.0, 2.30.0, 2.31.0, 2.31.2, 2.32.1, 2.32.2, 2.33.0, 2.34.0, 2.35.1, 2.35.2, 2.36.0, 2.37.0, 2.38.0.`);
@@ -500,18 +500,18 @@ async function patchDesktopApp(paths) {
     const next = transformDesktopSources(sources);
     const changes = new Map([...next].filter(([name, value]) => value !== sources.get(name)).map(([name, value]) => [name, Buffer.from(value)]));
     if (!changes.size) return { success: true, changedFiles: [], message: 'Yama zaten güncel.' };
-    return await rewriteArchive(archive, changes);
+    return resignDarwinBundle(paths, await rewriteArchive(archive, changes));
   } catch (error) {
     return { success: false, reason: error.message };
   }
 }
 
 async function restoreDesktopApp(paths, selectedBackup) {
-  const archive = path.join(paths.desktop.appPath, 'resources', 'app.asar');
+  const archive = resolveDesktopArchive(paths);
   const backup = selectedBackup || (fs.existsSync(archive + '.bak') ? archive + '.bak' :
     fs.readdirSync(path.dirname(archive)).filter(n => /^app\.asar\.backup-\d+-[a-f0-9]+$/.test(n)).sort().map(n => path.join(path.dirname(archive), n))[0]);
   if (!backup) return { restored: false, reason: 'Yedek bulunamadı.' };
-  try { return await restoreArchive(archive, path.resolve(backup)); }
+  try { return resignDarwinBundle(paths, await restoreArchive(archive, path.resolve(backup))); }
   catch (error) { return { restored: false, reason: error.message }; }
 }
 
