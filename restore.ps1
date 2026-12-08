@@ -1,10 +1,9 @@
-# Antigravity Türkçe geri alma yardımcısı. Kaynak klasöründen çalıştırın.
+﻿# Antigravity Türkçe geri alma yardımcısı. Kaynak klasöründen çalıştırın.
 [CmdletBinding()]
 param([ValidateSet('desktop','full')][string]$Target = 'desktop', [string]$Backup)
 $ErrorActionPreference = 'Stop'
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $exitCode = 0
-Push-Location -LiteralPath $PSScriptRoot
 try {
     if (-not (Get-Command node -ErrorAction SilentlyContinue)) { throw 'Node.js 22.12 veya üstü gerekiyor.' }
     $taskCommand = if ($Target -eq 'full') { 'restore' } else { 'restore-desktop' }
@@ -20,7 +19,6 @@ try {
     Write-Host ("Hata: " + $_.Exception.Message) -ForegroundColor Red
     $exitCode = 1
 } finally {
-    Pop-Location
     if ($Host.Name -eq 'ConsoleHost' -and -not [Console]::IsInputRedirected) {
         Read-Host 'Kapatmak için Enter tuşuna basın'
     }

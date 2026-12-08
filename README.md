@@ -72,7 +72,7 @@ Kaynak veya sürüm ZIP dosyasını bir klasöre çıkarın. Antigravity pencere
 ### En kolay Windows kurulumu
 
 1. Çıkardığınız klasörde `Kurulum.bat` dosyasına çift tıklayın.
-2. Kurucu eksik bağımlılıkları yükler, Desktop paketini yedekler ve yamayı uygular.
+2. Kurucu bağımlılıkları kilit dosyasına göre kurar, Desktop paketini yedekler ve yamayı uygular.
 3. Başarılı mesajından sonra Antigravity'yi yeniden açın.
 
 `Kurulum.bat` yalnızca Desktop yamasını uygular; IDE'yi veya kullanıcı ayarlarını değiştirmez.

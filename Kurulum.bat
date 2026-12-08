@@ -9,13 +9,11 @@ if errorlevel 1 (
     exit /b 1
 )
 
-if not exist "node_modules\@electron\asar" (
-    call npm.cmd ci --omit=dev --ignore-scripts
-    if errorlevel 1 (
-        echo Hata: Bagimliliklar kurulamadi.
-        pause
-        exit /b 1
-    )
+call npm.cmd ci --omit=dev --ignore-scripts
+if errorlevel 1 (
+    echo Hata: Bagimliliklar kurulamadi.
+    pause
+    exit /b 1
 )
 
 node "bin\antigravity-tr.js" install-desktop
