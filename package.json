@@ -51,6 +51,8 @@
     "scripts/desktop_plugin_inventory.json",
     "install.ps1",
     "restore.ps1",
+    "Kurulum.bat",
+    "GeriAl.bat",
     "README.md",
     "LICENSE",
     "CONTRIBUTING.md",

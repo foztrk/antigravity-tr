@@ -4,8 +4,8 @@
 <div align="center">
 
 [![GitHub License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Tested On](https://img.shields.io/badge/Antigravity%20Desktop-v2.17.0%20%7C%20v2.19.1%20%7C%20v2.21.1%20%7C%20v2.22.0%20%7C%20v2.23.0%20%7C%20v2.23.1%20%7C%20v2.24.0%20%7C%20v2.25.0%20%7C%20v2.26.0%20%7C%20v2.27.0%20%7C%20v2.28.0%20%7C%20v2.28.1%20%7C%20v2.28.2%20%7C%20v2.29.0%20%7C%20v2.30.0%20%7C%20v2.31.0-purple.svg)](https://antigravity.google)
-[![Tests Passing](https://img.shields.io/badge/Tests-66%2F66%20Passing-brightgreen.svg)](test/)
+[![Tested On](https://img.shields.io/badge/Antigravity%20Desktop-v2.38.0%20verified-purple.svg)](#doğrulanmış-kapsam)
+[![Tests Passing](https://img.shields.io/badge/Tests-71%2F71%20Passing-brightgreen.svg)](test/)
 [![Platform](https://img.shields.io/badge/Platform-Windows-lightgrey.svg)](#kurulum)
 [![GitHub stars](https://img.shields.io/github/stars/foztrk/antigravity-tr?style=social)](https://github.com/foztrk/antigravity-tr)
 
@@ -23,14 +23,14 @@
 
 Google Antigravity Desktop ve Antigravity IDE için topluluk tarafından geliştirilen kapsamlı Türkçe yerelleştirme araçları. Google'ın resmi ürünü veya resmi dil paketi değildir.
 
-Mevcut IDE çevirileri, ayar sözlükleri ve Türkçe asistan kuralları korunmuştur. **1.0.33 sürümü Desktop 2.31.0 izin, ses kısayolu ve tarayıcı ayarları çevirilerini tamamlar.**
+Mevcut IDE çevirileri, ayar sözlükleri ve Türkçe asistan kuralları korunmuştur. **Yayımlanmış son sürüm v1.0.33, Desktop 2.31.0 içindir. Güncel kaynak v1.0.34, doğrulanmış Desktop sürümlerini 2.38.0'a kadar genişletir.**
 
 
 ## English overview
 
 Antigravity TR is an independent, open-source Turkish UI patch maintained by [Faruk Öztürk (@foztrk)](https://github.com/foztrk). It translates recognized interface labels in Antigravity Desktop on Windows, including menus, settings, permission dialogs, review panels, and dynamic status messages.
 
-**Current release: v1.0.33 · Desktop 2.31.0 · 66 automated tests.** The installer backs up the application archive and supports restoration. Tests cover translation behavior, repeated installation, and preservation of controls and user content. They do not establish complete visual coverage of every screen.
+**Latest published release: v1.0.33 · Desktop 2.31.0. Current source: v1.0.34 · verified through Desktop 2.38.0 · 71 automated tests.** The installer backs up the application archive and supports restoration. Tests cover translation behavior, repeated installation, and preservation of controls and user content. They do not establish complete visual coverage of every screen.
 
 This project is **not affiliated with or endorsed by Google**. It modifies local application resources and needs compatibility checks after updates. The latest release validates Desktop; the retained IDE installer has a separate, broader scope described below.
 
@@ -38,9 +38,9 @@ This project is **not affiliated with or endorsed by Google**. It modifies local
 
 [**Download the latest Windows patch / Son Windows yamasını indir**](https://github.com/foztrk/antigravity-tr/releases/latest)
 
-Open the latest release and download the named patch ZIP plus its SHA256SUMS file. Extract the ZIP, install Node.js 22.12 or later with npm, close Antigravity, and run `install.ps1`. Turkish installation and rollback instructions follow below.
+Open the latest release and download the named patch ZIP plus its SHA256SUMS file. Extract the ZIP, install Node.js 22.12 or later with npm, close Antigravity, and run `Kurulum.bat` or `install.ps1`. Turkish installation and rollback instructions follow below.
 
-Son sürüm sayfasından yama ZIP’ini indirin; GitHub’ın otomatik kaynak ZIP’iyle karıştırmayın. SHA256SUMS dosyası indirme bütünlüğünü kontrol etmek içindir.
+Son sürüm sayfasından yama ZIP’ini indirin; GitHub’ın otomatik kaynak ZIP’iyle karıştırmayın. SHA256SUMS dosyası indirme bütünlüğünü kontrol etmek içindir. Güncel kaynak kodundaki uyumluluk, yayımlanmış son sürümden daha ileride olabilir; sürüm ve kaynak durumu yukarıda ayrı ayrı belirtilir.
 
 ## Çeviri örnekleri / Translation examples
 
@@ -56,33 +56,49 @@ Bu görsel gerçek uygulama ekran görüntüsü değil, sözlükteki çevirilerd
 
 ## Doğrulanmış kapsam
 
-- Windows, kullanıcı dizinine kurulmuş **Antigravity Desktop 2.17.0, 2.18.1, 2.19.1, 2.21.1, 2.22.0, 2.23.0, 2.23.1, 2.24.0, 2.25.0, 2.26.0, 2.27.0, 2.28.0, 2.28.1, 2.28.2, 2.29.0, 2.30.0 ve 2.31.0**.
+- Windows, kullanıcı dizinine kurulmuş **Antigravity Desktop 2.17.0, 2.18.1, 2.19.1, 2.21.1, 2.22.0, 2.23.0, 2.23.1, 2.24.0, 2.25.0, 2.26.0, 2.27.0, 2.28.0, 2.28.1, 2.28.2, 2.29.0, 2.30.0, 2.31.0, 2.31.2, 2.32.1, 2.32.2, 2.33.0, 2.34.0, 2.35.1, 2.35.2, 2.36.0, 2.37.0 ve 2.38.0**.
 
 - Node.js **22.12 veya üstü** ve npm.
 - Desktop menüleri, sözlükteki düğmeler, ayar metinleri ve araç ipuçları.
 - Masaüstü uygulamasının açılması gerçek kullanıcı tarafından doğrulandı.
-- DOM çevirisi, tekrar kurulum, arşivdeki diğer dosyaların korunması ve yedekten geri dönüş otomatik testlerle denetlenir.
+- DOM çevirisi, tekrar kurulum, arşivdeki diğer dosyaların korunması ve yedekten geri dönüş **71 otomatik testle** denetlenir.
 
 IDE için mevcut kapsamlı kurucu korunmuştur; bu düzeltmede IDE'ye yeniden yama uygulanmadı. Her ekranın ve her yeni sürümün bütünüyle Türkçe olduğu iddia edilmez. macOS ve Linux bu dağıtımın desteklenen hedefleri değildir. Desktop kurucusu bilinmeyen uygulama sürümüne yazmayı reddeder.
 
 ## Kurulum
 
-### Eklenti çevirisi denetimi
+Kaynak veya sürüm ZIP dosyasını bir klasöre çıkarın. Antigravity pencerelerini tamamen kapatın; kurucu çalışan uygulamaya yazmaz. Node.js **22.12 veya üstü** ve npm kurulu olmalıdır.
 
-`node bin/antigravity-tr.js audit-plugins rapor.json` kurulu eklentilerin açıklamalarını, örnek isteklerini ve incelenmiş beceri kaynaklarını denetler. Yeni/değişen beceri kaynakları ve incelenmemiş/değişmiş README dosyaları dosya ve alan adıyla raporlanır; eksik varsa çıkış kodu 2 olur. Desktop kurulumu da denetim özetini gösterir. Rapor eklenti açıklama metinlerini içerebilir; paylaşmadan önce inceleyin.
+### En kolay Windows kurulumu
 
-Wix README çevirisi yalnızca eklenti ayrıntı panelinde uygulanır. Eklentilerin özgün SKILL.md, README, komut, kod ve bağlantı hedefleri değiştirilmez. Yeni metinler otomatik veya tahminî çevrilmez; kaynak değişince çeviri yeniden incelenmelidir. Android CLI, Data Agent Kit ve Modern Web Guidance README içerikleri henüz bu kapsama alınmadı ve denetimde ayrıca raporlanır.
+1. Çıkardığınız klasörde `Kurulum.bat` dosyasına çift tıklayın.
+2. Kurucu eksik bağımlılıkları yükler, Desktop paketini yedekler ve yamayı uygular.
+3. Başarılı mesajından sonra Antigravity'yi yeniden açın.
 
-Kaynak ZIP dosyasını bir klasöre çıkarın. Antigravity pencerelerini kapatın; kurucu çalışan uygulamaya yazmaz.
+`Kurulum.bat` yalnızca Desktop yamasını uygular; IDE'yi veya kullanıcı ayarlarını değiştirmez.
+
+### PowerShell veya komut satırı
+
+PowerShell kullanmak isterseniz aynı klasörde:
+
+```powershell
+.\install.ps1
+```
+
+Komut satırından doğrudan çalıştırmak için:
 
 ```powershell
 npm ci --ignore-scripts
 node bin/antigravity-tr.js install-desktop
 ```
 
-Alternatif: aynı klasörde `./install.ps1` çalıştırın. Bu seçenek yalnızca Desktop'ı yamalar.
-
 npm üzerinde yayımlanmış bir paket varsayılmaz; `npx antigravity-tr` yerine bu yerel komutları kullanın.
+
+### Eklenti çevirisi denetimi (ileri kullanım)
+
+`node bin/antigravity-tr.js audit-plugins rapor.json` kurulu eklentilerin açıklamalarını, örnek isteklerini ve incelenmiş beceri kaynaklarını denetler. Yeni/değişen beceri kaynakları ve incelenmemiş/değişmiş README dosyaları dosya ve alan adıyla raporlanır; eksik varsa çıkış kodu 2 olur. Desktop kurulumu da denetim özetini gösterir. Rapor eklenti açıklama metinlerini içerebilir; paylaşmadan önce inceleyin.
+
+Wix README çevirisi yalnızca eklenti ayrıntı panelinde uygulanır. Eklentilerin özgün SKILL.md, README, komut, kod ve bağlantı hedefleri değiştirilmez. Yeni metinler otomatik veya tahminî çevrilmez; kaynak değişince çeviri yeniden incelenmelidir. Android CLI, Data Agent Kit ve Modern Web Guidance README içerikleri henüz bu kapsama alınmadı ve denetimde ayrıca raporlanır.
 
 ### Eski yamadan sonra siyah ekran
 
@@ -107,6 +123,14 @@ Bu geniş kapsamlı komut IDE, Desktop, bazı VS Code eklentileri ve kullanıcı
 ## Yedekleme ve geri alma
 
 Desktop işlemleri, değiştirmeden önce paket yanında benzersiz `app.asar.backup-...` yedeği oluşturur. Sonuçta yedek yolu yazdırılır. Yeni arşivde tüm dosyaların içeriği doğrulanır; değişiklik kapsamı dışındaki paket içeriği ve paket dışı dosyaların türü korunur. Sohbet verileri yama paketine dahil edilmez.
+
+En kolay geri alma için Antigravity'yi kapatıp `GeriAl.bat` dosyasına çift tıklayın. PowerShell alternatifi:
+
+```powershell
+.\restore.ps1
+```
+
+Belirli bir yedek dosyasını seçmek için:
 
 ```powershell
 node bin/antigravity-tr.js restore-desktop "C:\...\resources\app.asar.backup-..."
@@ -138,5 +162,6 @@ GitHub kaynak paketi; yama kaynakları, sözlükler, testler ve belgeleri içeri
 
 Projenin kendi kaynak kodu [MIT](LICENSE) lisanslıdır. Antigravity, Google ve üçüncü taraf bileşenlerinin hakları kendi sahiplerine aittir.
 
-## 1.0.3 — Desktop 2.19.1
-Desktop 2.19.1 kurulumu ve yama uygulaması doğrulandı; 14 otomatik test geçti, ana arayüz canlı olarak açıldı. Her alt ekranın yeniden kontrol edildiği iddia edilmez. IDE bu güncellemede yamalanmadı.
+## Sürüm geçmişi
+
+Önceki sürümlerin ayrıntıları ve doğrulama notları için [CHANGELOG.md](CHANGELOG.md) dosyasına bakın.
