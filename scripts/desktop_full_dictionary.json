@@ -1,4 +1,8 @@
 {
+  "Connect an account so the agent can run automations while you're offline.": "Siz çevrimdışıyken ajanın otomasyonları çalıştırabilmesi için bir hesap bağlayın.",
+  "Set up or change a remote automation in chat": "Sohbette Uzak Otomasyon Kur veya Düzenle",
+  "Describe what should run and when — the agent will ask any follow-up questions and configure the schedule for you.": "Neyin ne zaman çalışacağını anlatın. Ajan, gerekirse ek sorular sorup zamanlamayı sizin için ayarlar.",
+  "Set up in chat": "Sohbette Kur",
   "Required": "Zorunlu",
   "Same conversation each run": "Her Çalıştırmada Aynı Konuşma",
   "New conversation each run": "Her Çalıştırmada Yeni Konuşma",
