@@ -4,7 +4,7 @@
 <div align="center">
 
 [![GitHub License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Tested On](https://img.shields.io/badge/Antigravity%20Desktop-v2.38.0%20verified-purple.svg)](#doğrulanmış-kapsam)
+[![Tested On](https://img.shields.io/badge/Antigravity%20Desktop-v2.39.0%20verified-purple.svg)](#doğrulanmış-kapsam)
 [![Tests Passing](https://img.shields.io/badge/Tests-71%2F71%20Passing-brightgreen.svg)](test/)
 [![Platform](https://img.shields.io/badge/Platform-Windows-lightgrey.svg)](#kurulum)
 [![GitHub stars](https://img.shields.io/github/stars/foztrk/antigravity-tr?style=social)](https://github.com/foztrk/antigravity-tr)
@@ -23,14 +23,14 @@
 
 Google Antigravity Desktop ve Antigravity IDE için topluluk tarafından geliştirilen kapsamlı Türkçe yerelleştirme araçları. Google'ın resmi ürünü veya resmi dil paketi değildir.
 
-Mevcut IDE çevirileri, ayar sözlükleri ve Türkçe asistan kuralları korunmuştur. **Yayımlanmış son sürüm v1.0.33, Desktop 2.31.0 içindir. Güncel kaynak v1.0.34, doğrulanmış Desktop sürümlerini 2.38.0'a kadar genişletir.**
+Mevcut IDE çevirileri, ayar sözlükleri ve Türkçe asistan kuralları korunmuştur. **Yayımlanmış son sürüm v1.0.33, Desktop 2.31.0 içindir. Güncel kaynak v1.0.34, doğrulanmış Desktop sürümlerini 2.39.0'a kadar genişletir.**
 
 
 ## English overview
 
 Antigravity TR is an independent, open-source Turkish UI patch maintained by [Faruk Öztürk (@foztrk)](https://github.com/foztrk). It translates recognized interface labels in Antigravity Desktop on Windows, including menus, settings, permission dialogs, review panels, and dynamic status messages.
 
-**Latest published release: v1.0.33 · Desktop 2.31.0. Current source: v1.0.34 · verified through Desktop 2.38.0 · 71 automated tests.** The installer backs up the application archive and supports restoration. Tests cover translation behavior, repeated installation, and preservation of controls and user content. They do not establish complete visual coverage of every screen.
+**Latest published release: v1.0.33 · Desktop 2.31.0. Current source: v1.0.34 · verified through Desktop 2.39.0 · 71 automated tests.** The installer backs up the application archive and supports restoration. Tests cover translation behavior, repeated installation, and preservation of controls and user content. They do not establish complete visual coverage of every screen.
 
 This project is **not affiliated with or endorsed by Google**. It modifies local application resources and needs compatibility checks after updates. The latest release validates Desktop; the retained IDE installer has a separate, broader scope described below.
 
@@ -56,7 +56,7 @@ Bu görsel gerçek uygulama ekran görüntüsü değil, sözlükteki çevirilerd
 
 ## Doğrulanmış kapsam
 
-- Windows, kullanıcı dizinine kurulmuş **Antigravity Desktop 2.17.0, 2.18.1, 2.19.1, 2.21.1, 2.22.0, 2.23.0, 2.23.1, 2.24.0, 2.25.0, 2.26.0, 2.27.0, 2.28.0, 2.28.1, 2.28.2, 2.29.0, 2.30.0, 2.31.0, 2.31.2, 2.32.1, 2.32.2, 2.33.0, 2.34.0, 2.35.1, 2.35.2, 2.36.0, 2.37.0 ve 2.38.0**.
+- Windows, kullanıcı dizinine kurulmuş **Antigravity Desktop 2.17.0, 2.18.1, 2.19.1, 2.21.1, 2.22.0, 2.23.0, 2.23.1, 2.24.0, 2.25.0, 2.26.0, 2.27.0, 2.28.0, 2.28.1, 2.28.2, 2.29.0, 2.30.0, 2.31.0, 2.31.2, 2.32.1, 2.32.2, 2.33.0, 2.34.0, 2.35.1, 2.35.2, 2.36.0, 2.37.0, 2.38.0 ve 2.39.0**.
 
 - Node.js **22.12 veya üstü** ve npm.
 - Desktop menüleri, sözlükteki düğmeler, ayar metinleri ve araç ipuçları.
