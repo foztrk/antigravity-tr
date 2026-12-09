@@ -1,5 +1,9 @@
 // Only recognized UI sentences are transformed; arbitrary numbers and content are untouched.
 function translateDynamic(text) {
+  const noSettings = /^No settings match (?:“(.*)”|"(.*)")$/s.exec(text);
+  if (noSettings) return '“' + (noSettings[1] ?? noSettings[2]) + '” ile eşleşen ayar yok.';
+  const pluginBadge = /^Plugin: ([\w.-]+)$/.exec(text);
+  if (pluginBadge) return 'Eklenti: ' + pluginBadge[1];
   const uploadPrompt = /^Allow upload "(.+)" to (https?:\/\/\S+)\?$/.exec(text);
   if (uploadPrompt) return '“' + uploadPrompt[1] + '” dosyasının ' + uploadPrompt[2] + ' adresine yüklenmesine izin verilsin mi?';
   const uploadDetails = /^File: (.+?) To: (https?:\/\/\S+)$/.exec(text);
