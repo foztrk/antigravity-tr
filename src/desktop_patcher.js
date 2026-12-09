@@ -242,6 +242,49 @@ function rebuildLocalizedMenu(menu) {
       return;
     }
     if (parent.closest('[data-testid="customizations-marketplace"]')) {
+      const catalogDescriptions = [
+        [
+          "Build and manage Whenever workflow automations",
+          "Whenever iş akışı otomasyonlarını oluşturun ve yönetin."
+        ],
+        [
+          "Draft client-ready legal documents through natural",
+          "Doğal dil kullanarak müşterilere sunulabilecek hukuki belgeler hazırlayın."
+        ],
+        [
+          "General guidance for licensed professionals facing lic",
+          "Mesleki lisansla ilgili sorunlar yaşayan uzmanlara genel rehberlik sağlar."
+        ],
+        [
+          "Legal research over national and EU law for lawyers",
+          "Avukatlar için ulusal hukuk ve Avrupa Birliği hukuku araştırması."
+        ],
+        [
+          "Work with your Ideals virtual data rooms",
+          "Ideals sanal veri odalarınızdaki belgeleri bulun ve inceleyin."
+        ],
+        [
+          "Research and note up New Zealand case law and legis",
+          "Yeni Zelanda içtihatlarını ve mevzuatını araştırın, ilgili kararlara yapılan atıfları inceleyin."
+        ],
+        [
+          "Antigravity CLI plugin for Sinch: Conversation API",
+          "Sinch Conversation API için Antigravity CLI eklentisi."
+        ],
+        [
+          "Ask questions across your contracts and get answers",
+          "Sözleşmeleriniz hakkında sorular sorun ve yanıt alın."
+        ],
+        [
+          "Reliable Polish, Lithuanian and EU legal sources",
+          "Polonya, Litvanya ve Avrupa Birliği’nin güvenilir hukuk kaynaklarına erişin."
+        ]
+      ];
+      const catalogDescription = catalogDescriptions.find(([prefix]) => trimmed.startsWith(prefix));
+      if (catalogDescription) {
+        node.nodeValue = val.replace(trimmed, catalogDescription[1]);
+        return;
+      }
       if (trimmed.startsWith('Search what LegalQuants members know about legal ')) {
         node.nodeValue = val.replace(trimmed, 'LegalQuants üyelerinin hukuki konulardaki bilgi ve deneyimlerini arayın.');
         return;

@@ -1,5 +1,7 @@
 // Only recognized UI sentences are transformed; arbitrary numbers and content are untouched.
 function translateDynamic(text) {
+  const scheduledModel = /^((?:Gemini|Claude) [\w. -]+) \((Extra High|High|Medium|Low)\)$/.exec(text);
+  if (scheduledModel) return scheduledModel[1] + ' (' + ({'Extra High':'Çok Yüksek', High:'Yüksek', Medium:'Orta', Low:'Düşük'}[scheduledModel[2]]) + ')';
   const noSettings = /^No settings match (?:“(.*)”|"(.*)")$/s.exec(text);
   if (noSettings) return '“' + (noSettings[1] ?? noSettings[2]) + '” ile eşleşen ayar yok.';
   const pluginBadge = /^Plugin: ([\w.-]+)$/.exec(text);
