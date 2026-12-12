@@ -36,7 +36,7 @@ function setupGeminiRule(paths) {
     const regex = new RegExp(`${startTag}[\\s\\S]*?${endTag}`, 'g');
     updated = existing.replace(regex, newRuleContent);
   } else {
-    updated = existing ? `${existing.trim()}\n\n${newRuleContent}\n` : `${newRuleContent}\n`;
+    updated = existing ? `${existing}\n\n${newRuleContent}\n` : `${newRuleContent}\n`;
   }
 
   fs.writeFileSync(targetFile, updated, 'utf8');

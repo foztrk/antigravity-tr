@@ -90,6 +90,7 @@ function translateDynamic(text) {
   const completedActivities = {
     explored: 'İnceleme Yapıldı', 'explored files': 'Dosyalar İncelendi',
     'ran command': 'Komut Çalıştırıldı', 'ran commands': 'Komutlar Çalıştırıldı',
+    'edited file': 'Dosya Düzenlendi', 'edited files': 'Dosyalar Düzenlendi',
   };
   const completedParts = text.toLowerCase().split(', ');
   if (completedParts.every(part => Object.prototype.hasOwnProperty.call(completedActivities, part))) return completedParts.map(part => completedActivities[part]).join(', ');
@@ -140,6 +141,11 @@ function translateDynamic(text) {
       (_, n, unit) => n + ' ' + ({ d: 'gün', h: 'saat', m: 'dakika', s: 'saniye' }[unit[0]]));
   }
   const quotaReached = /^(Error\s+)?Individual quota reached\. Please upgrade your subscription to increase your limits\. Resets in (.+)\.$/.exec(text);
+  const fiveHourQuota = /^(?:(Error|Hata)\s*:?\s+)?5-hour third-party usage limit reached\. Switch to Gemini models or wait for your limit to reset\.?(?: Resets in (.+)\.)?$/i.exec(text);
+  if (fiveHourQuota) {
+    const time = fiveHourQuota[2];
+    return (fiveHourQuota[1] ? 'Hata: ' : '') + 'Üçüncü taraf modeller için beş saatlik kullanım limitine ulaştınız. Gemini modellerine geçin veya limitinizin yenilenmesini bekleyin.' + (time ? ' Limit ' + (duration(time) || time) + ' sonra yenilenir.' : '');
+  }
   const thirdPartyQuota = /^(?:(Error|Hata)\s+)?Third-party quota reached\. Please switch to Gemini models or upgrade your subscription to increase your limits\.(?: Resets in (.+)\.)?$/.exec(text);
   if (thirdPartyQuota) {
     const time = thirdPartyQuota[2] && duration(thirdPartyQuota[2]);

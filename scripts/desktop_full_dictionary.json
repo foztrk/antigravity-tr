@@ -1,4 +1,7 @@
 {
+  "Applies to /btw and messages sent after this turn": "/btw için ve bu turdan sonra gönderilen iletilerde geçerlidir.",
+  "Applies to /btw and messages sent after this turn.": "/btw için ve bu turdan sonra gönderilen iletilerde geçerlidir.",
+  "This subagent was killed and can no longer be messaged.": "Bu alt ajan sonlandırıldı ve artık kendisine mesaj gönderilemiyor.",
   "Connect an account so the agent can run automations while you're offline.": "Siz çevrimdışıyken ajanın otomasyonları çalıştırabilmesi için bir hesap bağlayın.",
   "Set up or change a remote automation in chat": "Sohbette Uzak Otomasyon Kur veya Düzenle",
   "Describe what should run and when — the agent will ask any follow-up questions and configure the schedule for you.": "Neyin ne zaman çalışacağını anlatın. Ajan, gerekirse ek sorular sorup zamanlamayı sizin için ayarlar.",

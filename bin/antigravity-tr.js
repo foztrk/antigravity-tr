@@ -7,7 +7,7 @@ async function main() {
   if (['help', '--help', '-h'].includes(command)) {
     console.log(`Antigravity Türkçe Yama
 Kullanım: node bin/antigravity-tr.js <komut>
-  install-desktop      Masaüstü arayüzünü Türkçeleştir (2.17.0–2.39.0 doğrulanmış sürümler)
+  install-desktop      Masaüstü arayüzünü Türkçeleştir (2.17.0–2.40.0 doğrulanmış sürümler)
   audit-plugins        Yeni/değişen eklenti metinlerini denetle (isteğe bağlı JSON rapor yolu)
   repair-desktop       Eski Türkçe yamadaki siyah ekran döngüsünü düzelt
   restore-desktop      Masaüstü yedeğini geri yükle (isteğe bağlı yedek yolu)
@@ -39,6 +39,7 @@ Kurulumdan önce uygulamaları kapatın. Gereksinim: Windows, Node.js >=22.12.`)
       await desktop.restoreDesktopApp(paths, backup);
   if (!(result.success || result.restored)) throw new Error(result.reason);
   if (command === 'install-desktop') {
+    require('../src/installer').setupGeminiRule(paths);
     const audit = require('../src/plugin_translation_audit').auditPluginTranslations();
     result.pluginTranslations = { checked: audit.checked, reviewRequired: audit.issues.map(({ file, field, reason }) => ({ file, field, reason })) };
   }

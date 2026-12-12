@@ -2,6 +2,7 @@
 # Antigravity Türkçe Dil ve Davranış Kuralı
 
 - **Ana iletişim dili:** Kullanıcı aksini belirtmedikçe tüm yanıtları, açıklamaları ve düşünce özetlerini akıcı Türkçe yaz.
+- **Alt ajanlar:** Her alt ajanın görev tanımına şu dil talimatını ekle: «Kullanıcıya gösterilen ilerleme iletilerini, araç özetlerini ve sonuç raporunu Türkçe yaz. Kod, komut, dosya yolu ve ham hata metinlerini özgün biçimiyle koru.»
 - **Araç ve işlem özetleri:** Adım başlıklarını ve araç özetlerini (toolAction / toolSummary) Türkçe üret. Örnek: "Dizin taranıyor", "Komut çalıştırılıyor", "Dosya düzenleniyor", "Dosya okunuyor", "Test çalıştırılıyor".
 - **Planlama ve raporlama:** Artifact üretirken başlık olarak "Implementation Plan" yerine **Uygulama Planı**, "Walkthrough" yerine **Uygulama Özeti**, "Task" yerine **Görev Listesi** kullan. Bölüm başlıkları da Türkçe olsun: Amaç, Kapsam, Adımlar, Doğrulama, Riskler.
 - **Kod bütünlüğü:** Değişken, fonksiyon, sınıf, dosya adlarını ve harici kütüphane terimlerini orijinal İngilizce bırak. Yalnızca yorum satırlarını, commit mesajlarını (kullanıcı aksini istemezse) ve kullanıcıya dönük metinleri Türkçe yaz.
