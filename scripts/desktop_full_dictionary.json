@@ -1,4 +1,5 @@
 {
+  "Permissions cannot be changed while the agent is running": "Ajan çalışırken izinler değiştirilemez.",
   "Applies to /btw and messages sent after this turn": "/btw için ve bu turdan sonra gönderilen iletilerde geçerlidir.",
   "Applies to /btw and messages sent after this turn.": "/btw için ve bu turdan sonra gönderilen iletilerde geçerlidir.",
   "This subagent was killed and can no longer be messaged.": "Bu alt ajan sonlandırıldı ve artık kendisine mesaj gönderilemiyor.",
