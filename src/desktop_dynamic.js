@@ -1,5 +1,7 @@
 // Only recognized UI sentences are transformed; arbitrary numbers and content are untouched.
 function translateDynamic(text) {
+  const cookieCount = /^(\d+) cookies?$/.exec(text);
+  if (cookieCount) return cookieCount[1] + ' çerez';
   const scheduledModel = /^((?:Gemini|Claude) [\w. -]+) \((Extra High|High|Medium|Low)\)$/.exec(text);
   if (scheduledModel) return scheduledModel[1] + ' (' + ({'Extra High':'Çok Yüksek', High:'Yüksek', Medium:'Orta', Low:'Düşük'}[scheduledModel[2]]) + ')';
   const noSettings = /^No settings match (?:“(.*)”|"(.*)")$/s.exec(text);
