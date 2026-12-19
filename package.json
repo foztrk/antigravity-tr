@@ -11,7 +11,8 @@
     "install-tr": "node bin/antigravity-tr.js install",
     "restore": "node bin/antigravity-tr.js restore",
     "scan": "node -e \"require('./src/scanner').scanUiStrings().then(strings => console.log(JSON.stringify(strings, null, 2))).catch(error => { console.error(error.message); process.exitCode = 1 })\"",
-    "test": "node --test test/*.test.js"
+    "test": "node --test test/*.test.js",
+    "audit:desktop": "node scripts/audit_desktop.js"
   },
   "keywords": [
     "antigravity",

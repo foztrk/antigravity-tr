@@ -7,6 +7,42 @@ const { loadSharedTranslations } = require('./translation_dictionary');
 const { translateUiProperties } = require('./scanner');
 const { rewriteArchive, restoreArchive } = require('./desktop_archive');
 
+function translateStitchPicker() {
+  const labels = new Map([
+    ['Open a project', 'Proje Aç'], ['New project', 'Yeni Proje'],
+    ['This Year', 'Bu Yıl'], ['Last Year', 'Geçen Yıl'], ['Today', 'Bugün'],
+    ['Yesterday', 'Dün'], ['This Week', 'Bu Hafta'], ['Last Week', 'Geçen Hafta'],
+    ['This Month', 'Bu Ay'], ['Last Month', 'Geçen Ay'], ['Older', 'Daha Eski']
+  ]);
+  function refresh() {
+    const input = document.querySelector('input[placeholder="Search projects"]');
+    if (input) input.placeholder = 'Projelerde ara';
+    for (const el of document.querySelectorAll('h1, h1 + button, .text-label-md.text-secondary, span.flex.items-center > span, .flex.items-center.gap-1 > span')) {
+      for (const node of el.childNodes) {
+        if (node.nodeType !== 3) continue;
+        const text = node.data.trim();
+        if (labels.has(text)) node.data = node.data.replace(text, labels.get(text));
+        else if (el.tagName === 'SPAN' && /^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{1,2}, \d{4}$/.test(text)) {
+          node.data = new Date(text).toLocaleDateString('tr-TR', {day:'numeric', month:'short', year:'numeric'});
+        }
+      }
+    }
+  }
+  refresh();
+  new MutationObserver(refresh).observe(document.body, {childList:true, subtree:true, characterData:true});
+}
+
+function watchStitchPicker(contents, script) {
+  contents.on('did-frame-finish-load', (_event, main, processId, routingId) => {
+    if (main || !/^http:\/\/127\.0\.0\.1:\d+\/view\/mcp-app%2Fstitch_StitchMCP%2Fproject_open(?:[?#]|$)/i.test(contents.getURL())) return;
+    const frame = require('electron').webFrameMain.fromId(processId, routingId);
+    if (frame && /^blob:https:\/\/[a-z0-9-]+\.scf\.usercontent\.goog\//.test(frame.url)) {
+      frame.executeJavaScript(script).catch(() => {});
+    }
+  });
+}
+
+
 function loadDesktopTranslations() {
   const dictionary = require('../scripts/desktop_full_dictionary.json');
   return { ...loadSharedTranslations(), ...dictionary };
@@ -63,6 +99,11 @@ function transformDesktopSources(input) {
          .replace(/'Quit'/g, "'Çıkış'")
          .replace(/'New Window'/g, "'Yeni Pencere'")
          .replace('`Open ${electron_1.app.getName()}`', '`Antigravity’yi Aç`');
+    const created = "electron_1.app.on('web-contents-created', (_event, contents) => {";
+    if (!c.includes('function watchStitchPicker(')) {
+      const picker = JSON.stringify('(' + translateStitchPicker.toString() + ')()');
+      c = c.replace(created, () => created + '\n    (' + watchStitchPicker.toString() + ')(contents, ' + picker + ');');
+    }
     sources.set(mainPath, c);
   }
 
@@ -225,14 +266,33 @@ function rebuildLocalizedMenu(menu) {
     if (tag === 'script' || tag === 'style' || tag === 'pre' || tag === 'code') return;
     if (parent.isContentEditable) return;
     if (parent.closest && parent.closest('script,style,pre,code,textarea,input,.monaco-editor,[data-antigravity-tr-ignore]')) return;
+    if (parent.closest('#plugin-detail-tabpanel [data-markdown-root]')) {
+      const line = node.nodeValue.trim();
+      if (line.startsWith('Design, iterate visually, and ship frontend code with Google Stitch') && dictionary[line]) {
+        node.nodeValue = node.nodeValue.replace(line, () => dictionary[line]);
+        return;
+      }
+    }
     const pluginReadme = parent.closest('#plugin-detail-tabpanel section[aria-label="Readme"] [data-markdown-root]');
-    if (parent.closest('.markdown,[data-markdown-root],[data-message-author-role]') && !pluginReadme && !parent.closest('[role=tooltip],[data-testid=code-block-preview-button],[data-testid=code-block-raw-button]')) return;
+    if (parent.closest('.markdown,[data-markdown-root],[data-message-author-role]') && !pluginReadme && !parent.closest('[data-testid=nux-card],[role=tooltip],[data-testid=code-block-preview-button],[data-testid=code-block-raw-button]')) return;
     const textDictionary = pluginReadme ? (pluginReadme.querySelector('h1')?.textContent.trim() === 'Wix' ? pluginReadmeDictionary : {}) : dictionary;
 
     const val = node.nodeValue;
     if (!val) return;
     const trimmed = val.trim();
     if (!trimmed) return;
+    if (parent.closest('[data-testid=plugin-detail]')) {
+      const signedIn = /^Signed in as (.+)\\. To use another account, add it in the$/.exec(trimmed);
+      if (signedIn) {
+        node.nodeValue = val.replace(trimmed, () => signedIn[1] + ' hesabıyla oturum açtınız. Başka bir hesap kullanmak için');
+        return;
+      }
+      const prefix = /^(Used for|Domains): (.+)$/.exec(trimmed);
+      if (prefix) {
+        node.nodeValue = val.replace(trimmed, () => (prefix[1] === 'Domains' ? 'Alan adları: ' : 'Kullanıldığı araçlar: ') + prefix[2]);
+        return;
+      }
+    }
     if (/^to use Gemini models at API pricing for chats on this computer\.?$/.test(trimmed)) {
       const prefix = node.previousSibling?.previousSibling;
       if (prefix?.nodeType === 3 && /^(Add|Ekle)$/.test(prefix.nodeValue.trim())) {
@@ -360,6 +420,12 @@ function rebuildLocalizedMenu(menu) {
     const aria = el.getAttribute('aria-label');
     if (aria && Object.prototype.hasOwnProperty.call(dictionary, aria.trim()) && dictionary[aria.trim()] !== aria) {
       el.setAttribute('aria-label', dictionary[aria.trim()]);
+    } else if (aria && el.closest('[data-testid="customizations-marketplace"],[data-testid="plugin-detail"],[data-testid="workspace-customizations-view"]')) {
+      const action = /^(Install|More actions for) (.+)$/.exec(aria);
+      if (action) {
+        const name = dictionary[action[2]] || action[2];
+        el.setAttribute('aria-label', name + (action[1] === 'Install' ? ' eklentisini yükle' : ' için diğer işlemler'));
+      }
     }
     const dataPh = el.getAttribute('data-placeholder');
     if (dataPh && Object.prototype.hasOwnProperty.call(dictionary, dataPh.trim()) && dictionary[dataPh.trim()] !== dataPh) {
@@ -529,7 +595,7 @@ async function patchDesktopApp(paths) {
     const archive = path.join(paths.desktop.appPath, 'resources', 'app.asar');
     asar.uncacheAll();
     const version = JSON.parse(asar.extractFile(archive, 'package.json').toString()).version;
-    if (!['2.17.0', '2.18.1', '2.19.1', '2.21.1', '2.22.0', '2.23.0', '2.23.1', '2.24.0', '2.25.0', '2.26.0', '2.27.0', '2.28.0', '2.28.1', '2.28.2', '2.29.0', '2.30.0', '2.31.0', '2.31.2', '2.32.1', '2.32.2', '2.33.0', '2.34.0', '2.35.1', '2.35.2', '2.36.0', '2.37.0', '2.38.0', '2.39.0', '2.40.0', '2.40.1', '2.41.1', '2.41.3'].includes(version)) throw new Error(`Desktop ${version} henüz doğrulanmadı; desteklenen sürümler: 2.17.0, 2.18.1, 2.19.1, 2.21.1, 2.22.0, 2.23.0, 2.23.1, 2.24.0, 2.25.0, 2.26.0, 2.27.0, 2.28.0, 2.28.1, 2.28.2, 2.29.0, 2.30.0, 2.31.0, 2.31.2, 2.32.1, 2.32.2, 2.33.0, 2.34.0, 2.35.1, 2.35.2, 2.36.0, 2.37.0, 2.38.0, 2.39.0, 2.40.0, 2.40.1, 2.41.1, 2.41.3.`);
+    if (!['2.17.0', '2.18.1', '2.19.1', '2.21.1', '2.22.0', '2.23.0', '2.23.1', '2.24.0', '2.25.0', '2.26.0', '2.27.0', '2.28.0', '2.28.1', '2.28.2', '2.29.0', '2.30.0', '2.31.0', '2.31.2', '2.32.1', '2.32.2', '2.33.0', '2.34.0', '2.35.1', '2.35.2', '2.36.0', '2.37.0', '2.38.0', '2.39.0', '2.40.0', '2.40.1', '2.41.1', '2.41.3', '2.42.0'].includes(version)) throw new Error(`Desktop ${version} henüz doğrulanmadı; desteklenen sürümler: 2.17.0, 2.18.1, 2.19.1, 2.21.1, 2.22.0, 2.23.0, 2.23.1, 2.24.0, 2.25.0, 2.26.0, 2.27.0, 2.28.0, 2.28.1, 2.28.2, 2.29.0, 2.30.0, 2.31.0, 2.31.2, 2.32.1, 2.32.2, 2.33.0, 2.34.0, 2.35.1, 2.35.2, 2.36.0, 2.37.0, 2.38.0, 2.39.0, 2.40.0, 2.40.1, 2.41.1, 2.41.3, 2.42.0.`);
     const names = ['loadingOverlay.js', 'provisionSplash.js', 'tray.js', 'menu.js', 'preload.js', 'main.js', 'ipcHandlers.js', 'updater.js'];
     const sources = new Map();
     for (const name of names) {

@@ -393,9 +393,20 @@ function patchMainWebFrameTranslator(mainFilePath) {
   try {
     ensureBackup(mainFilePath);
     let content = fs.readFileSync(mainFilePath, 'utf8');
-    if (content.includes('__agyMainTrScript')) return true;
     const trScript = buildGuardedDesktopTranslator();
     if (!trScript) return false;
+    const marker = 'const __agyMainTrScript=';
+    const index = content.indexOf(marker);
+    if (index >= 0) {
+      const start = index + marker.length;
+      const literal = require('acorn').parseExpressionAt(content, start, { ecmaVersion: 'latest' });
+      if (literal.type !== 'Literal' || typeof literal.value !== 'string' || content[literal.end] !== ';') return false;
+      if (literal.value !== trScript) {
+        fs.writeFileSync(mainFilePath, content.slice(0, start) + JSON.stringify(trScript) + content.slice(literal.end), 'utf8');
+      }
+      return true;
+    }
+    if (content.includes('__agyMainTrScript')) return false;
     const wcMatch = /\b([A-Za-z_$][\w$]*)\.on\("web-contents-created",\(([A-Za-z_$][\w$]*),([A-Za-z_$][\w$]*)\)=>\{/.exec(content);
     if (!wcMatch) return false;
     const appVar = wcMatch[1];
@@ -405,7 +416,7 @@ function patchMainWebFrameTranslator(mainFilePath) {
     if (!importMatch) return false;
     content = content.replace(
       importMatch[0],
-      `import{${importMatch[1]},webFrameMain as _agWfm}from"electron";const __agyMainTrScript=${JSON.stringify(trScript)};`
+      () => `import{${importMatch[1]},webFrameMain as _agWfm}from"electron";const __agyMainTrScript=${JSON.stringify(trScript)};`
     );
     content = content.replace(
       wcMatch[0],

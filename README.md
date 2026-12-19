@@ -94,6 +94,17 @@ node bin/antigravity-tr.js install-desktop
 
 npm üzerinde yayımlanmış bir paket varsayılmaz; `npx antigravity-tr` yerine bu yerel komutları kullanın.
 
+### Desktop arayüzünü denetleme (Windows)
+
+Yamayı kurduktan sonra Antigravity Desktop'tan tamamen çıkın. Depo dizininde `npm run audit:desktop` çalıştırın. Betik kurulu Desktop'ı geçici bir yerel CDP bağlantısıyla başlatır. Gezinme sırasında mevcut profil kullanılır. Eklenti kataloğunun yüklenmesi için internet bağlantısı gerekir. Tarama bitince betiğin başlattığı uygulama kapanır.
+
+- `npm run audit:desktop -- --quick` ayarları, menüleri ve kategorileri tarar. Katalogda bulunabilen CAD ve Stitch eklentilerinin ayrıntılarını ve alt sekmelerini açar. Stitch kenar çubuğunda görünüyorsa proje seçicisini de denetler. Aramada bulunamayan kartlar raporda `unavailable` alanında listelenir.
+- `npm run audit:desktop -- --retry` son eksik tam taramadaki başarısız eklenti ayrıntılarını yeniden açar. Sonuçları ayrı bir `scratch/desktop-audit-retry.json` dosyasına kaydeder.
+- `--attach` yerel CDP ile zaten başlatılmış bir Desktop oturumuna bağlanır. Açık sayfayı değiştirir ve uygulamayı kapatmaz. Kaydedilmemiş taslak bulunan oturumlarda kullanmayın.
+- Raporlar `scratch/desktop-audit.json` ve `scratch/desktop-audit-quick.json` altında yerel kalır. Eksik tarama `.partial` uzantısıyla kaydedilir ve sıfırdan farklı çıkış kodu verir. Önceki başarılı tarama korunur.
+- `pages` taranan alanları ve kaydırma adımlarını, `failed` açılamayan alanları, `candidates` olası İngilizce metinleri, `added` ve `removed` önceki başarılı rapora göre farkları gösterir. Ürün adları ve İngilizce belgeler de aday olabilir. Raporu paylaşmadan önce inceleyin.
+- `probes` çalışan çeviriciye verilen örnek etiketlerin sonuçlarıdır. Gerçek bir ajan görevi başlatılmaz. Tarama çeviri sözlüğünü kendiliğinden değiştirmez.
+
 ### Eklenti çevirisi denetimi (ileri kullanım)
 
 `node bin/antigravity-tr.js audit-plugins rapor.json` kurulu eklentilerin açıklamalarını, örnek isteklerini ve incelenmiş beceri kaynaklarını denetler. Yeni/değişen beceri kaynakları ve incelenmemiş/değişmiş README dosyaları dosya ve alan adıyla raporlanır; eksik varsa çıkış kodu 2 olur. Desktop kurulumu da denetim özetini gösterir. Rapor eklenti açıklama metinlerini içerebilir; paylaşmadan önce inceleyin.

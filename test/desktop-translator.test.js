@@ -463,3 +463,50 @@ test('automation labels translate without changing time, timezone or model value
  const dom=new JSDOM('<body><label>Trigger</label><label>Time Zone</label><select><option value="09:00" selected>9:00 AM</option></select><input value="Europe/Istanbul"><button>Flash</button></body>',{runScripts:'outside-only'});
  try{dom.window.eval(transformDesktopSources(fixture()).get('dist/preload.js'));await new Promise(r=>dom.window.setTimeout(r,20));const d=dom.window.document;assert.deepEqual([...d.querySelectorAll('label')].map(n=>n.textContent),['Tetikleyici','Saat Dilimi']);assert.equal(d.querySelector('select').value,'09:00');assert.equal(d.querySelector('input').value,'Europe/Istanbul');assert.equal(d.querySelector('button').textContent,'Flash');}finally{dom.window.close();}
 });
+
+test('Desktop translates announcements and model hints without translating user Markdown', async () => {
+  const description = 'The next evolution of Gemini models for efficient, fast tasks.';
+  const dom = new JSDOM('<body><article data-markdown-root></article><div data-testid="nux-card"><p data-markdown-root></p></div><div role="tooltip"></div></body>', { runScripts: 'outside-only' });
+  try {
+    const doc = dom.window.document;
+    doc.querySelector('article').textContent = description;
+    dom.window.eval(transformDesktopSources(fixture()).get('dist/preload.js'));
+    doc.querySelector('p').textContent = description;
+    doc.querySelector('[role=tooltip]').textContent = 'The precursor to Helium for speed and efficiency';
+    await new Promise(resolve => dom.window.setTimeout(resolve, 30));
+    assert.match(doc.querySelector('p').textContent, /yeni nesli/);
+    assert.match(doc.querySelector('[role=tooltip]').textContent, /Helium’dan önce geliştirilen/);
+    assert.equal(doc.querySelector('article').textContent, description);
+  } finally { dom.window.close(); }
+});
+
+test('Stitch project picker translates UI only in its own frame and keeps project names', async () => {
+  const sources = fixture();
+  sources.set('dist/main.js', "electron_1.app.on('web-contents-created', (_event, contents) => {});");
+  const main = transformDesktopSources(sources).get('dist/main.js');
+  let listener;
+  let url = 'http://127.0.0.1:4321/';
+  const dom = new JSDOM('<body><header><h1>Open a project</h1><button>New project</button></header><input placeholder="Search projects"><article>New project</article></body>', {runScripts:'outside-only'});
+  let observer;
+  dom.window.MutationObserver = class extends dom.window.MutationObserver {
+    constructor(callback) { super(callback); observer = this; }
+  };
+  try {
+    const frame = {url:'blob:https://example.scf.usercontent.goog/id', executeJavaScript: async code => dom.window.eval(code)};
+    const contents = {getURL:()=>url, on:(_, fn)=>{listener=fn;}};
+    require('node:vm').runInNewContext(main, {
+      electron_1:{app:{on:(_,fn)=>fn(null,contents)}},
+      require:()=>({webFrameMain:{fromId:()=>frame}})
+    });
+    listener(null,false,1,2);
+    const doc=dom.window.document;
+    assert.equal(doc.querySelector('h1').textContent,'Open a project');
+    url+='view/mcp-app%2Fstitch_StitchMCP%2Fproject_open';
+    listener(null,false,1,2);
+    assert.equal(doc.querySelector('h1').textContent,'Proje Aç');
+    assert.equal(doc.querySelector('input').placeholder,'Projelerde ara');
+    assert.equal(doc.querySelector('button').textContent,'Yeni Proje');
+    assert.equal(doc.querySelector('article').textContent,'New project');
+    observer.disconnect();
+  } finally { dom.window.close(); }
+});

@@ -1,5 +1,7 @@
 // Only recognized UI sentences are transformed; arbitrary numbers and content are untouched.
 function translateDynamic(text) {
+  const availableCredits = /^Available AI credits:\s*([0-9][0-9.,\u00a0\u202f ]*)$/.exec(text);
+  if (availableCredits) return 'Kullanılabilir AI kredisi: ' + availableCredits[1];
   const cookieCount = /^(\d+) cookies?$/.exec(text);
   if (cookieCount) return cookieCount[1] + ' çerez';
   const scheduledModel = /^((?:Gemini|Claude) [\w. -]+) \((Extra High|High|Medium|Low)\)$/.exec(text);
