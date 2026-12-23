@@ -186,7 +186,11 @@ async function audit(p) {
       });
     }
     await click(id('settings-nav-item-Permissions'));
-    await click(id('tool-permissions-row').locator('button').first());
+    const tools = id('tool-permissions-row').locator('button').first();
+    if (!await tools.isVisible()) {
+      await click(settings.getByText(/^(Gelişmiş|Advanced)$/).first());
+    }
+    await click(tools);
     await scan('Araç izinleri',dialog);
     for (const label of ['Dosya Erişim Kuralları','Terminal Komutları','MCP araçları','Eklenti İzinleri']) {
       await check(label,async()=>{

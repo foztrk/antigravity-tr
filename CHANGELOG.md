@@ -1,5 +1,11 @@
 # Değişiklikler
 
+## 1.0.34 — 2026-12-23
+
+- Antigravity Desktop 2.43.0 desteği eklendi.
+- Ayarlar, model ipuçları, Stitch ve Obsidian beceri açıklamaları Türkçeleştirildi.
+- Canlı arayüz denetimi eklenti sekmelerini ve kapalı Gelişmiş izinler bölümünü de kontrol ediyor.
+
 ## 1.0.33 — 2026-11-11
 
 - Yerel ve uzaktan konuşma izinleri, mikrofon ve hoparlör kısayolları ile tarayıcı ayar açıklamaları Türkçeleştirildi.
