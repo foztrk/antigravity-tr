@@ -1,5 +1,11 @@
 # Değişiklikler
 
+## 1.0.35 — 2026-12-24
+
+- Antigravity Desktop 2.43.1 desteği eklendi.
+- Blender, DeepJudge ve Clarivate IPOne eklentilerinin açıklamaları, örnek istemleri ve belge metinleri Türkçeleştirildi. Ana ajan etiketi güncellendi.
+- 74 otomatik test geçti. Tekrar denemelerle 176 eklentinin ayrıntı sayfasına erişildi.
+
 ## 1.0.34 — 2026-12-23
 
 - Antigravity Desktop 2.43.0 desteği eklendi.

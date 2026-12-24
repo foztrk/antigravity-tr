@@ -254,6 +254,7 @@ function rebuildLocalizedMenu(menu) {
 // ═══════════════════════════════════════════════════════════════════
 (function() {
   const dictionary = ${JSON.stringify(dictionary, null, 2)};
+  const partnerReadmes = ${JSON.stringify(require('../scripts/desktop_partner_readmes.json'))};
   const pluginReadmeDictionary = ${JSON.stringify(require('../scripts/desktop_plugin_readme_dictionary.json'))};
   const translateDynamic = ${translateDynamic.toString()};
   const translatedTextParts = new WeakMap();
@@ -275,8 +276,16 @@ function rebuildLocalizedMenu(menu) {
     }
     const pluginReadme = parent.closest('#plugin-detail-tabpanel section[aria-label="Readme"] [data-markdown-root]');
     if (parent.closest('.markdown,[data-markdown-root],[data-message-author-role]') && !pluginReadme && !parent.closest('[data-testid=nux-card],[role=tooltip],[data-testid=code-block-preview-button],[data-testid=code-block-raw-button]')) return;
-    const textDictionary = pluginReadme ? (pluginReadme.querySelector('h1')?.textContent.trim() === 'Wix' ? pluginReadmeDictionary : {}) : dictionary;
+    const heading = pluginReadme?.querySelector('h1')?.textContent.trim();
+    const textDictionary = !pluginReadme ? dictionary : heading === 'Wix' ? pluginReadmeDictionary :
+      ['Blender Plugin', 'DeepJudge for Antigravity', 'Clarivate IPOne for Antigravity'].some(key => key === heading || partnerReadmes[key] === heading) ? partnerReadmes : {};
 
+    // Markdown links can render their final letter in a separate span.
+    if (textDictionary === partnerReadmes && /^[rs]$/.test(node.nodeValue) &&
+        /^(official Blender Lab MCP serve|Blender Lab MCP add-on instruction|resmî Blender Lab MCP sunucusu|Blender Lab MCP eklentisi yönergelerini)/.test(parent.closest('a')?.textContent || '')) {
+      node.nodeValue = '';
+      return;
+    }
     const val = node.nodeValue;
     if (!val) return;
     const trimmed = val.trim();
@@ -595,7 +604,7 @@ async function patchDesktopApp(paths) {
     const archive = path.join(paths.desktop.appPath, 'resources', 'app.asar');
     asar.uncacheAll();
     const version = JSON.parse(asar.extractFile(archive, 'package.json').toString()).version;
-    if (!['2.17.0', '2.18.1', '2.19.1', '2.21.1', '2.22.0', '2.23.0', '2.23.1', '2.24.0', '2.25.0', '2.26.0', '2.27.0', '2.28.0', '2.28.1', '2.28.2', '2.29.0', '2.30.0', '2.31.0', '2.31.2', '2.32.1', '2.32.2', '2.33.0', '2.34.0', '2.35.1', '2.35.2', '2.36.0', '2.37.0', '2.38.0', '2.39.0', '2.40.0', '2.40.1', '2.41.1', '2.41.3', '2.42.0', '2.43.0'].includes(version)) throw new Error(`Desktop ${version} henüz doğrulanmadı; desteklenen sürümler: 2.17.0, 2.18.1, 2.19.1, 2.21.1, 2.22.0, 2.23.0, 2.23.1, 2.24.0, 2.25.0, 2.26.0, 2.27.0, 2.28.0, 2.28.1, 2.28.2, 2.29.0, 2.30.0, 2.31.0, 2.31.2, 2.32.1, 2.32.2, 2.33.0, 2.34.0, 2.35.1, 2.35.2, 2.36.0, 2.37.0, 2.38.0, 2.39.0, 2.40.0, 2.40.1, 2.41.1, 2.41.3, 2.42.0, 2.43.0.`);
+    if (!['2.17.0', '2.18.1', '2.19.1', '2.21.1', '2.22.0', '2.23.0', '2.23.1', '2.24.0', '2.25.0', '2.26.0', '2.27.0', '2.28.0', '2.28.1', '2.28.2', '2.29.0', '2.30.0', '2.31.0', '2.31.2', '2.32.1', '2.32.2', '2.33.0', '2.34.0', '2.35.1', '2.35.2', '2.36.0', '2.37.0', '2.38.0', '2.39.0', '2.40.0', '2.40.1', '2.41.1', '2.41.3', '2.42.0', '2.43.0', '2.43.1'].includes(version)) throw new Error(`Desktop ${version} henüz doğrulanmadı; desteklenen sürümler: 2.17.0, 2.18.1, 2.19.1, 2.21.1, 2.22.0, 2.23.0, 2.23.1, 2.24.0, 2.25.0, 2.26.0, 2.27.0, 2.28.0, 2.28.1, 2.28.2, 2.29.0, 2.30.0, 2.31.0, 2.31.2, 2.32.1, 2.32.2, 2.33.0, 2.34.0, 2.35.1, 2.35.2, 2.36.0, 2.37.0, 2.38.0, 2.39.0, 2.40.0, 2.40.1, 2.41.1, 2.41.3, 2.42.0, 2.43.0, 2.43.1.`);
     const names = ['loadingOverlay.js', 'provisionSplash.js', 'tray.js', 'menu.js', 'preload.js', 'main.js', 'ipcHandlers.js', 'updater.js'];
     const sources = new Map();
     for (const name of names) {
