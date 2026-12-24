@@ -109,7 +109,7 @@ async function audit(p) {
   for (const text of activity) report.candidates[text] = ['Ajan etkinliği'];
   // Test the installed MutationObserver without posting a message or running an agent.
   await check('Ajan örnekleri', async()=>{
-    const samples = ['Ran commands, edited file','Explored, ran command','Show 180 More','Started','Message from Parent Agent','Message from Worker (DeepCoder)','(2 subagents)','Loading project_open','Available AI credits: 1,234'];
+    const samples = ['Ran commands, edited file','Explored, ran command','Show 180 More','Started','Completed','Starting 3 subagents','Started 2 subagents','2 subagents running, 1 blocked','Message from Parent Agent','Message from Worker (DeepCoder)','(2 subagents)','Loading project_open','Available AI credits: 1,234'];
     report.probes = await p.evaluate(async labels=>{
       const box=document.createElement('div');
       box.hidden=true;

@@ -1,5 +1,10 @@
 # Değişiklikler
 
+## 1.0.37 — 2026-12-24
+
+- Alt ajan panelinde tamamlanma, hata ve sonlandırma durumları Türkçeleştirildi. Toplu başlatma, çalışan ve engellenen alt ajanlar ile zamanlayıcı özetleri artık değişen sayılarla da çevriliyor.
+- Desktop 2.43.1 üzerinde gönderen etiketleri, başlatma satırları, tamamlanma başlığı ve alt ajan sayacı canlı olarak doğrulandı. 77 otomatik test geçti.
+
 ## 1.0.36 — 2026-12-24
 
 - Alt ajan panelinde gönderen, başlatma durumu ve alt ajan sayısı Türkçeleştirildi.

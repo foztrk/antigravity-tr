@@ -1,5 +1,13 @@
 // Only recognized UI sentences are transformed; arbitrary numbers and content are untouched.
 function translateDynamic(text) {
+  const launch = /^(Starting|Started) (\d+) subagents?$/.exec(text);
+  if (launch) return launch[2] + ' alt ajan ' + (launch[1] === 'Starting' ? 'başlatılıyor' : 'başlatıldı');
+  if (/subagent| blocked| timers/.test(text) && text.split(', ').every(part =>
+    /^(?:\d+ (?:subagents?(?:\/tasks)?|tasks?) (?:running|blocked)|\d+ blocked|Waiting for \d+ timers)$/.test(part))) {
+    return text.replace(/Waiting for (\d+) timers/, '$1 zamanlayıcı bekleniyor')
+      .replace(/subagents\/tasks/g, 'alt ajan veya görev').replace(/subagents?/g, 'alt ajan')
+      .replace(/tasks?/g, 'görev').replace(/running/g, 'çalışıyor').replace(/blocked/g, 'engellendi');
+  }
   const sender = /^Message from (.+)$/.exec(text);
   if (sender) return 'Gönderen: ' + (sender[1] === 'Parent Agent' ? 'Üst Ajan' : sender[1]);
   if (text === 'subagent)' || text === 'subagents)') return 'alt ajan)';

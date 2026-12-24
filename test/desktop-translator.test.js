@@ -545,3 +545,16 @@ test('subagent panel preserves names, split labels and message bodies', async ()
     assert.equal(doc.querySelector('article').textContent, 'Message from Parent Agent');
   } finally { dom.window.close(); }
 });
+
+test('agent lifecycle and multi-agent summaries keep counts and ignore unrelated prose', () => {
+  const { translateDynamic } = require('../src/desktop_dynamic');
+  for (const [source, expected] of [
+    ['Starting 3 subagents', '3 alt ajan başlatılıyor'],
+    ['Started 1 subagent', '1 alt ajan başlatıldı'],
+    ['2 subagents running, 1 blocked', '2 alt ajan çalışıyor, 1 engellendi'],
+    ['4 subagents/tasks running', '4 alt ajan veya görev çalışıyor'],
+    ['1 subagent blocked', '1 alt ajan engellendi'],
+    ['Waiting for 2 timers, 1 subagent running', '2 zamanlayıcı bekleniyor, 1 alt ajan çalışıyor'],
+    ['I started 2 subagents running', 'I started 2 subagents running']
+  ]) assert.equal(translateDynamic(source), expected);
+});

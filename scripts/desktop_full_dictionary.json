@@ -1,4 +1,8 @@
 {
+  "Completed": "Tamamlandı",
+  "Failed": "Başarısız oldu",
+  "Killed": "Sonlandırıldı",
+  "Invoked subagent": "Alt ajan çağrıldı",
   "Started": "Başlatıldı",
   "Parent Agent": "Üst Ajan",
   "Message from": "Gönderen:",
