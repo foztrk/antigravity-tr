@@ -1,5 +1,10 @@
 // Only recognized UI sentences are transformed; arbitrary numbers and content are untouched.
 function translateDynamic(text) {
+  const sender = /^Message from (.+)$/.exec(text);
+  if (sender) return 'Gönderen: ' + (sender[1] === 'Parent Agent' ? 'Üst Ajan' : sender[1]);
+  if (text === 'subagent)' || text === 'subagents)') return 'alt ajan)';
+  const subagents = /^(\(?)(\d+) subagents?(\)?)$/.exec(text);
+  if (subagents) return subagents[1] + subagents[2] + ' alt ajan' + subagents[3];
   const availableCredits = /^Available AI credits:\s*([0-9][0-9.,\u00a0\u202f ]*)$/.exec(text);
   if (availableCredits) return 'Kullanılabilir AI kredisi: ' + availableCredits[1];
   const cookieCount = /^(\d+) cookies?$/.exec(text);

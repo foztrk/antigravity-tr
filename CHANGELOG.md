@@ -1,5 +1,11 @@
 # Değişiklikler
 
+## 1.0.36 — 2026-12-24
+
+- Alt ajan panelinde gönderen, başlatma durumu ve alt ajan sayısı Türkçeleştirildi.
+- Komut menüsüne 16 Türkçe açıklama eklendi. Stitch açılırken proje yükleme durumu Türkçe gösteriliyor.
+- Antigravity Desktop 2.43.1 için 76 otomatik test geçti.
+
 ## 1.0.35 — 2026-12-24
 
 - Antigravity Desktop 2.43.1 desteği eklendi.

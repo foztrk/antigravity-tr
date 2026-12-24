@@ -510,3 +510,38 @@ test('Stitch project picker translates UI only in its own frame and keeps projec
     observer.disconnect();
   } finally { dom.window.close(); }
 });
+
+test('slash descriptions and Stitch loading translate without modifying command names or messages', async () => {
+  const dom = new JSDOM('<body><main></main><article data-markdown-root>Loading project_open</article></body>', { runScripts: 'outside-only' });
+  try {
+    const doc = dom.window.document;
+    const dict = require('../scripts/desktop_full_dictionary.json');
+    const rows = Object.entries(dict).filter(([key]) => /^(Ask a quick question without|Trace a feature through|Compare two shipped application|Evaluate a finite reconstruction|Correlate a crash symptom|Review current residual-unknown|Choose a command, inputs)/.test(key));
+    assert.equal(rows.length, 7);
+    dom.window.eval(transformDesktopSources(fixture()).get('dist/preload.js'));
+    const main = doc.querySelector('main');
+    main.innerHTML = '<span data-testid="menu-option-label">mcp:rea:trace_crash</span><span class="shimmer-text-content">Loading project_open</span>';
+    for (const [source] of rows) main.appendChild(doc.createElement('div')).textContent = source;
+    await new Promise(resolve => dom.window.setTimeout(resolve, 50));
+    assert.equal(main.firstChild.textContent, 'mcp:rea:trace_crash');
+    assert.equal(main.querySelector('.shimmer-text-content').textContent, 'Stitch projeleri yükleniyor…');
+    assert.deepEqual([...main.querySelectorAll('div')].map(el => el.textContent), rows.map(([, tr]) => tr));
+    assert.equal(doc.querySelector('article').textContent, 'Loading project_open');
+  } finally { dom.window.close(); }
+});
+
+test('subagent panel preserves names, split labels and message bodies', async () => {
+  const dom = new JSDOM('<body><main></main><article data-markdown-root>Message from Parent Agent</article></body>', { runScripts: 'outside-only' });
+  try {
+    const doc = dom.window.document;
+    dom.window.eval(transformDesktopSources(fixture()).get('dist/preload.js'));
+    const main = doc.querySelector('main');
+    main.innerHTML = '<div>Message from Parent Agent</div><div>Message from Denetim (DeepCoderWorkerL0)</div><div>Started <b>Denetim</b></div><div>(2 subagents)</div><div>1 subagent</div><div>Message from <span>Parent Agent</span></div><div>(<span>3</span> subagents)</div>';
+    await new Promise(resolve => dom.window.setTimeout(resolve, 60));
+    assert.deepEqual([...main.children].map(el => el.textContent), [
+      'Gönderen: Üst Ajan', 'Gönderen: Denetim (DeepCoderWorkerL0)', 'Başlatıldı Denetim',
+      '(2 alt ajan)', '1 alt ajan', 'Gönderen: Üst Ajan', '(3 alt ajan)'
+    ]);
+    assert.equal(doc.querySelector('article').textContent, 'Message from Parent Agent');
+  } finally { dom.window.close(); }
+});
