@@ -1,4 +1,12 @@
 {
+  "Learning Proposal": "Öğrenme Önerisi",
+  "Proceed": "Devam Et",
+  "Task Interviewer": "Görev Görüşmecisi",
+  "Thinking…": "Düşünüyor…",
+  "Thought Process": "Düşünme Süreci",
+  "Proceed with implementation plan": "Uygulama Planıyla Devam Et",
+  "Loading subagent...": "Alt ajan yükleniyor…",
+  "Open Subagent:": "Alt ajanı aç:",
   "Completed": "Tamamlandı",
   "Failed": "Başarısız oldu",
   "Killed": "Sonlandırıldı",

@@ -267,6 +267,11 @@ function rebuildLocalizedMenu(menu) {
     if (tag === 'script' || tag === 'style' || tag === 'pre' || tag === 'code') return;
     if (parent.isContentEditable) return;
     if (parent.closest && parent.closest('script,style,pre,code,textarea,input,.monaco-editor,[data-antigravity-tr-ignore]')) return;
+    // Choice labels can contain inline Markdown. Leave the answer and inline code intact.
+    if (node.nodeValue.includes('(Recommended)') && parent.closest('[data-testid="ask-question-option-text"],[data-testid="ask-question-entry-readonly"],[data-testid="ask-question-option-hover-card"]')) {
+      node.nodeValue = node.nodeValue.replace(/^(\\s*)\\(Recommended\\)/, '$1(Önerilen)');
+      return;
+    }
     if (parent.closest('#plugin-detail-tabpanel [data-markdown-root]')) {
       const line = node.nodeValue.trim();
       if (line.startsWith('Design, iterate visually, and ship frontend code with Google Stitch') && dictionary[line]) {
@@ -423,12 +428,14 @@ function rebuildLocalizedMenu(menu) {
     }
     if (el.title && Object.prototype.hasOwnProperty.call(dictionary, el.title.trim()) && dictionary[el.title.trim()] !== el.title) {
       el.title = dictionary[el.title.trim()];
-    } else if (el.title && /^\\d+ questions?$/.test(el.title.trim())) {
+    } else if (el.title && /^(?:\\d+ questions?$|Open Subagent: )/.test(el.title.trim())) {
       el.title = translateDynamic(el.title.trim());
     }
     const aria = el.getAttribute('aria-label');
     if (aria && Object.prototype.hasOwnProperty.call(dictionary, aria.trim()) && dictionary[aria.trim()] !== aria) {
       el.setAttribute('aria-label', dictionary[aria.trim()]);
+    } else if (aria && aria.startsWith('Open Subagent: ')) {
+      el.setAttribute('aria-label', translateDynamic(aria));
     } else if (aria && el.closest('[data-testid="customizations-marketplace"],[data-testid="plugin-detail"],[data-testid="workspace-customizations-view"]')) {
       const action = /^(Install|More actions for) (.+)$/.exec(aria);
       if (action) {

@@ -8,8 +8,12 @@ function translateDynamic(text) {
       .replace(/subagents\/tasks/g, 'alt ajan veya görev').replace(/subagents?/g, 'alt ajan')
       .replace(/tasks?/g, 'görev').replace(/running/g, 'çalışıyor').replace(/blocked/g, 'engellendi');
   }
-  const sender = /^Message from (.+)$/.exec(text);
-  if (sender) return 'Gönderen: ' + (sender[1] === 'Parent Agent' ? 'Üst Ajan' : sender[1]);
+  const agent = /^(Message from|Open Subagent:|Sent message to) (.+)$/.exec(text);
+  if (agent) {
+    const label = { 'Message from': 'Gönderen: ', 'Open Subagent:': 'Alt ajanı aç: ', 'Sent message to': 'Mesaj gönderildi: ' };
+    const name = agent[2].replace(/^Parent Agent(?= \(|$)/, 'Üst Ajan').replace(/^Task Interviewer(?= \(|$)/, 'Görev Görüşmecisi');
+    return label[agent[1]] + name;
+  }
   if (text === 'subagent)' || text === 'subagents)') return 'alt ajan)';
   const subagents = /^(\(?)(\d+) subagents?(\)?)$/.exec(text);
   if (subagents) return subagents[1] + subagents[2] + ' alt ajan' + subagents[3];
@@ -97,7 +101,7 @@ function translateDynamic(text) {
   if (asked) return asked[1] + ' Soru Soruldu';
   const asking = /^Asking (\d+) questions?$/.exec(text);
   if (asking) return asking[1] + ' Soru Soruluyor';
-  if (text.startsWith('(Recommended) ')) return '(Önerilen) ' + text.slice('(Recommended) '.length);
+  if (/^\(Recommended\)(?=\s|$)/.test(text)) return text.replace(/^\(Recommended\)/, '(Önerilen)');
   const worked = /^Worked for (\d+)s$/.exec(text);
   if (worked) return worked[1] + ' saniye çalıştı';
   const stepProgress = /^(\d+\/\d+) steps?$/.exec(text);
@@ -128,8 +132,9 @@ function translateDynamic(text) {
   if (analyzed) return 'İncelendi: ' + analyzed[1];
   const retry = /^Model unavailable, retrying in (\d+)s \(attempt (\d+)\/(\d+)\)(\.\.\.|…)$/.exec(text);
   if (retry) return 'Model kullanılamıyor; ' + retry[1] + ' saniye sonra yeniden denenecek (deneme ' + retry[2] + '/' + retry[3] + ')' + retry[4];
-  const thought = /^Thought for (\d+(?:\.\d+)?)s$/.exec(text);
-  if (thought) return thought[1] + ' saniye düşündü';
+  const thought = /^(Thinking for|Thought for|Thinking \()\s*(\d+(?:[.,]\d+)?)s(?:\)(?:…|\.\.\.)?)?$/.exec(text);
+  if (thought) return thought[2] + (thought[1] === 'Thought for' ? ' saniye düşündü' : ' saniyedir düşünüyor');
+  if (/^Running\s+\S/.test(text)) return text.replace(/^Running/, 'Çalıştırılıyor:');
   const updatedTime = /^Updated (\d{1,2}:\d{2})$/.exec(text);
   if (updatedTime) return 'Güncellendi: ' + updatedTime[1];
   const consentPrefix = /^Yes, I agree to help improve Antigravity by allowing Google to collect and use my\s+Interactions data, subject to the(?=\s|$)/;

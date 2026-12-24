@@ -5,7 +5,7 @@
 
 [![GitHub License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Tested On](https://img.shields.io/badge/Antigravity%20Desktop-v2.43.1%20verified-purple.svg)](#doğrulanmış-kapsam)
-[![Tests Passing](https://img.shields.io/badge/Tests-77%2F77%20Passing-brightgreen.svg)](test/)
+[![Tests Passing](https://img.shields.io/badge/Tests-78%2F78%20Passing-brightgreen.svg)](test/)
 [![Platform](https://img.shields.io/badge/Platform-Windows-lightgrey.svg)](#kurulum)
 [![GitHub stars](https://img.shields.io/github/stars/foztrk/antigravity-tr?style=social)](https://github.com/foztrk/antigravity-tr)
 
@@ -23,14 +23,14 @@
 
 Google Antigravity Desktop ve Antigravity IDE için topluluk tarafından geliştirilen kapsamlı Türkçe yerelleştirme araçları. Google'ın resmi ürünü veya resmi dil paketi değildir.
 
-Mevcut IDE çevirileri, ayar sözlükleri ve Türkçe asistan kuralları korunmuştur. **v1.0.37 sürümü Antigravity Desktop 2.43.1 ile doğrulandı.**
+Mevcut IDE çevirileri, ayar sözlükleri ve Türkçe asistan kuralları korunmuştur. **v1.0.38 sürümü Antigravity Desktop 2.43.1 ile doğrulandı.**
 
 
 ## English overview
 
 Antigravity TR is an independent, open-source Turkish UI patch maintained by [Faruk Öztürk (@foztrk)](https://github.com/foztrk). It translates recognized interface labels in Antigravity Desktop on Windows, including menus, settings, permission dialogs, review panels, and dynamic status messages.
 
-**v1.0.37 · Desktop 2.43.1 · 77 automated tests** The installer backs up the application archive and supports restoration. Tests cover translation behavior, repeated installation, and preservation of controls and user content. They do not establish complete visual coverage of every screen.
+**v1.0.38 · Desktop 2.43.1 · 78 automated tests** The installer backs up the application archive and supports restoration. Tests cover translation behavior, repeated installation, and preservation of controls and user content. They do not establish complete visual coverage of every screen.
 
 This project is **not affiliated with or endorsed by Google**. It modifies local application resources and needs compatibility checks after updates. The latest release validates Desktop; the retained IDE installer has a separate, broader scope described below.
 
@@ -61,7 +61,7 @@ Bu görsel gerçek uygulama ekran görüntüsü değil, sözlükteki çevirilerd
 - Node.js **22.12 veya üstü** ve npm.
 - Desktop menüleri, sözlükteki düğmeler, ayar metinleri ve araç ipuçları.
 - Masaüstü uygulamasının açılması gerçek kullanıcı tarafından doğrulandı.
-- DOM çevirisi, tekrar kurulum, arşivdeki diğer dosyaların korunması ve yedekten geri dönüş **77 otomatik testle** denetlenir.
+- DOM çevirisi, tekrar kurulum, arşivdeki diğer dosyaların korunması ve yedekten geri dönüş **78 otomatik testle** denetlenir.
 
 IDE için mevcut kapsamlı kurucu korunmuştur; bu düzeltmede IDE'ye yeniden yama uygulanmadı. Her ekranın ve her yeni sürümün bütünüyle Türkçe olduğu iddia edilmez. macOS ve Linux bu dağıtımın desteklenen hedefleri değildir. Desktop kurucusu bilinmeyen uygulama sürümüne yazmayı reddeder.
 

@@ -1,5 +1,10 @@
 # Değişiklikler
 
+## 1.0.38 — 2026-12-24
+
+- Ajanların düşünme süreleri, çalışan görevlerin durumları, öğrenme önerileri, görüşme seçenekleri ve alt ajan ipuçları Türkçeleştirildi.
+- Canlı denetime uygulamanın dil kataloğundan örnekler eklendi. Desktop 2.43.1 üzerinde öneri kartı ve görüşmeci etiketi doğrulandı. 78 otomatik test geçti.
+
 ## 1.0.37 — 2026-12-24
 
 - Alt ajan panelinde tamamlanma, hata ve sonlandırma durumları Türkçeleştirildi. Toplu başlatma, çalışan ve engellenen alt ajanlar ile zamanlayıcı özetleri artık değişen sayılarla da çevriliyor.

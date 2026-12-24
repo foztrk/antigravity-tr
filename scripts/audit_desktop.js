@@ -109,7 +109,13 @@ async function audit(p) {
   for (const text of activity) report.candidates[text] = ['Ajan etkinliği'];
   // Test the installed MutationObserver without posting a message or running an agent.
   await check('Ajan örnekleri', async()=>{
-    const samples = ['Ran commands, edited file','Explored, ran command','Show 180 More','Started','Completed','Starting 3 subagents','Started 2 subagents','2 subagents running, 1 blocked','Message from Parent Agent','Message from Worker (DeepCoder)','(2 subagents)','Loading project_open','Available AI credits: 1,234'];
+    // Exercise current renderer templates, even when no agent is active.
+    const templates = await p.evaluate(() => [
+      ['5961430860466365337',['4']], ['184321626656491481',['8']],
+      ['2068374725948074906',['teamwork_interviewer','Task Interviewer']],
+      ['9079782240930179949',['Worker']], ['5088202713164541060',[]]
+    ].map(([id,args]) => window.chrome?.i18n?.getMessage(id,args)).filter(Boolean));
+    const samples = [...templates,'Running örnek görev','Thinking for 4s','Learning Proposal','Proceed','(Recommended) Yanıtla','Open Subagent: Task Interviewer (teamwork_interviewer)','Ran commands, edited file','Explored, ran command','Show 180 More','Started','Completed','Starting 3 subagents','Started 2 subagents','2 subagents running, 1 blocked','Message from Parent Agent','Message from Worker (DeepCoder)','(2 subagents)','Loading project_open','Available AI credits: 1,234'];
     report.probes = await p.evaluate(async labels=>{
       const box=document.createElement('div');
       box.hidden=true;

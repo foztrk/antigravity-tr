@@ -558,3 +558,29 @@ test('agent lifecycle and multi-agent summaries keep counts and ignore unrelated
     ['I started 2 subagents running', 'I started 2 subagents running']
   ]) assert.equal(translateDynamic(source), expected);
 });
+
+test('live agent labels, Markdown choices and tooltip updates preserve identifiers and messages', async () => {
+  const dom = new JSDOM(`<body><main></main>
+    <div data-testid="ask-question-entry-readonly"><p data-markdown-root>(Recommended) İncele <code>(Recommended)</code></p></div>
+    <article data-markdown-root>(Recommended) Running test</article>
+    <button title="Open Subagent: Task Interviewer (teamwork_interviewer)" aria-label="Open Subagent: Worker">Proceed</button>
+    </body>`, { runScripts: 'outside-only' });
+  try {
+    const doc = dom.window.document;
+    dom.window.eval(transformDesktopSources(fixture()).get('dist/preload.js'));
+    const main = doc.querySelector('main');
+    main.innerHTML = '<span>Thinking for 4s</span><span>Running mevcut dosyaları bul</span><span>Learning Proposal</span><span>Message from Task Interviewer (teamwork_interviewer)</span>';
+    const tick = () => new Promise(resolve => dom.window.setTimeout(resolve, 35));
+    await tick();
+    assert.deepEqual([...main.children].map(x => x.textContent), ['4 saniyedir düşünüyor', 'Çalıştırılıyor: mevcut dosyaları bul', 'Öğrenme Önerisi', 'Gönderen: Görev Görüşmecisi (teamwork_interviewer)']);
+    const btn = doc.querySelector('button');
+    assert.equal(btn.title, 'Alt ajanı aç: Görev Görüşmecisi (teamwork_interviewer)');
+    assert.equal(btn.getAttribute('aria-label'), 'Alt ajanı aç: Worker');
+    assert.equal(btn.textContent, 'Devam Et');
+    assert.equal(doc.querySelector('p').textContent, '(Önerilen) İncele (Recommended)');
+    assert.equal(doc.querySelector('article').textContent, '(Recommended) Running test');
+    main.firstChild.firstChild.data = 'Thinking (31s)…';
+    await tick();
+    assert.equal(main.firstChild.textContent, '31 saniyedir düşünüyor');
+  } finally { dom.window.close(); }
+});
